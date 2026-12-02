@@ -57,6 +57,33 @@ export interface TranslationRequest {
   source_language?: string;
 }
 
+export interface ToolInvocation {
+  name: string;
+  arguments: JsonPayload;
+}
+
+export interface WorkflowStep {
+  id: string;
+  invocation: ToolInvocation;
+}
+
+export interface WorkflowRequest {
+  steps: WorkflowStep[];
+  parallel_groups?: WorkflowStep[][];
+  deadline_seconds?: number;
+  depth?: number;
+}
+
+export interface WorkflowStepResult {
+  tool_name: string;
+  output: JsonPayload;
+}
+
+export interface WorkflowResult {
+  status: "completed" | "cancelled" | "timed_out";
+  steps: WorkflowStepResult[];
+}
+
 export class ApiError extends Error {
   readonly statusCode: number;
   readonly code?: string;
@@ -136,6 +163,12 @@ export class TrussiumClient {
 
   async executeTool(request: JsonPayload): Promise<JsonPayload> {
     return this.request<JsonPayload>("/v1/tools/executions", this.jsonOptions(request));
+  }
+
+  async executeWorkflow(request: WorkflowRequest, requestId?: string): Promise<WorkflowResult> {
+    return this.request<WorkflowResult>("/v1/workflows/executions", {
+      method: "POST", body: JSON.stringify(request), requestId,
+    });
   }
 
   async transcribe(request: TranscriptionRequest): Promise<JsonPayload> {
