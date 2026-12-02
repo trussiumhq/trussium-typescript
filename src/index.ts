@@ -11,6 +11,11 @@ export {
   type TokenUsage,
   type TrussiumClientOptions,
   type JsonPayload,
+  type ToolInvocation,
   type TranscriptionRequest,
   type TranslationRequest,
+  type WorkflowRequest,
+  type WorkflowResult,
+  type WorkflowStep,
+  type WorkflowStepResult,
 } from "./client.js";
