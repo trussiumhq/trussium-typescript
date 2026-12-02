@@ -12,4 +12,5 @@ export {
   type TrussiumClientOptions,
   type JsonPayload,
   type TranscriptionRequest,
+  type TranslationRequest,
 } from "./client.js";
